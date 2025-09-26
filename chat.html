@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App</title>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+</head>
+<body>
+    <input type="text" id="user-name" placeholder="Enter name" />
+    <input type="text" id="user-msg" placeholder="Enter message" />
+    <button id="btn">Send</button>
+    <div id="messages"></div>
+    <script type="module">
+        import { firebaseConfig } from "./config.js";
+        import { renderMessage, getMessage } from "./function.js";
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        let btn = document.getElementById("btn");
+
+        async function addMessage(username, message) {
+            try {
+                await db.collection("chat").add({ username, message });
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        btn.addEventListener("click", () => {
+            let username = document.getElementById("user-name").value;
+            let message = document.getElementById("user-msg").value;
+            if (username && message) {
+                addMessage(username, message);
+                document.getElementById("user-msg").value = "";
+            }
+        });
+        getMessage(db, renderMessage);
+    </script>
+</body>
+</html>

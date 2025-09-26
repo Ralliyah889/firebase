@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    ;
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+    ;
+  </head>
+  <body>
+    <script type="module">
+      const firebaseConfig = {
+        apiKey: 'AIzaSyBjTxQQ2MHlnrvC3g6Jo_cEkN7bckx1ha8',
+        authDomain: 'poiuytre-62136.firebaseapp.com',
+        projectId: 'poiuytre-62136',
+        storageBucket: 'poiuytre-62136.firebasestorage.app',
+        messagingSenderId: '737147625336',
+        appId: '1:737147625336:web:80b823ccac4df5e2b1f28d'
+      }
+
+      firebase.initializeApp(firebaseConfig)
+      let db = firebase.firestore()
+
+      async function createDocuments(name, age) {
+        try {
+          let result = await db.collection('student').add({ name, age })
+          if (result) {
+            alert('Document created', result)
+          } else {
+            alert('somethng went wrong')
+          }
+        } catch (error) {
+          alert('something went wron', error)
+        }
+      
+      }
+
+      
+        function deleteDocument(id) {}
+        function readInRealTime() {}
+
+      function updateDocument(id, name) {
+          return firebase
+            .firestore()
+            .collection('student')
+            .doc(id)
+            .update({ name })
+            .then(result => {
+              console.log(' updated ${result}')
+            })
+            .catch(err => {
+              console.log(err)
+            })
+        }
+      window.api = { updateDocument, deleteDocument, createDocuments }
+    </script>
+  </body>
+</html>

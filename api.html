@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <script>
+        const firebaseConfig = {
+    apiKey: "AIzaSyDE9Vki_JFYd4pQOznmRgdbSV33Psi-PSA",
+    authDomain: "library-71d51.firebaseapp.com",
+    projectId: "library-71d51",
+    storageBucket: "library-71d51.firebasestorage.app",
+    messagingSenderId: "823104481414",
+    appId: "1:823104481414:web:6385f7b92987e7952f8907",
+    measurementId: "G-PMMPE7QHZM"
+};
+
+        firebase.initializeApp(firebaseConfig)
+        const db = firebase.firestore()
+
+        async function createDocument(name,age) {
+            try{
+                const result = await db.collection("student").add({ name, age });
+                if(result){
+                    alert("DOcument inserted",result)
+                }
+                else{
+                    alert("something went wrong")
+                }
+            }
+            catch(error){
+                alert("something went wrong",error)
+            }
+        }
+
+        function updateDocument(id,name){
+            return firebase
+            .firestore()
+            .collection("student")
+            .doc(id)
+            .update({name})
+            .then(result=>console.log(`updated`))
+            .catch(err=>{consloe.log(`err`)})
+        }
+
+        function readSingleDocument(id){
+            return firebase
+            .firestore()
+            .collection("student")
+            .doc(id)
+            .get()
+            .then(result=>console.log(result.data()))
+            .catch(err=>{consloe.log(`err`)})
+        }
+
+        function readDocuments(){
+            return firebase
+            .firestore()
+            .collection("student")
+            .get()
+            .then(result=>console.log(result.data()))
+            .catch(err=>{console.log(`err`)})
+        }
+
+        function deleteDocument(id){
+
+        }
+
+        window.api = {updateDocument, createDocument,deleteDocument, readSingleDocument, readDocuments}
+    </script>
+</body>
+</html>
